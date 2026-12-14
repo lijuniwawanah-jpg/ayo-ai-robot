@@ -1,0 +1,397 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 42%, #142c50 0%, #09152a 45%, #030813 100%);
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.robot-app {
+  min-height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.top-bar {
+  width: 100%;
+  padding: 22px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.brand-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #32eaff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #32eaff;
+  margin-right: 7px;
+}
+
+.connection {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #56edcf;
+}
+
+.robot-stage {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1000px;
+}
+
+.robot-glow {
+  position: absolute;
+  width: min(90vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0879ff;
+  filter: blur(100px);
+  opacity: 0.17;
+}
+
+.robot-head {
+  position: relative;
+  width: min(82vw, 440px);
+  height: min(105vw, 510px);
+  max-height: 65vh;
+  z-index: 2;
+  animation: float 4s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  inset: 9% 3% 4%;
+  border-radius: 46% 46% 43% 43%;
+  background:
+    linear-gradient(125deg, #ffffff 0%, #d9efff 17%, #8fb9dd 38%,
+    #e5f5ff 58%, #719ac5 82%, #d7ecff 100%);
+  box-shadow:
+    inset -18px -20px 35px rgba(14, 45, 83, 0.48),
+    inset 12px 12px 28px rgba(255,255,255,0.9),
+    0 25px 70px rgba(0,0,0,0.5),
+    0 0 40px rgba(38,190,255,0.3);
+  overflow: hidden;
+}
+
+.face::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  border: 2px solid rgba(255,255,255,0.65);
+}
+
+.forehead-light {
+  position: absolute;
+  width: 65%;
+  height: 25%;
+  left: 17%;
+  top: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+  filter: blur(20px);
+}
+
+.antenna {
+  position: absolute;
+  top: -2%;
+  left: 48%;
+  width: 5%;
+  height: 13%;
+  background: linear-gradient(90deg, #7897bc, #eaf8ff, #6e8db5);
+  border-radius: 20px;
+  z-index: -1;
+}
+
+.antenna span {
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #42eaff;
+  box-shadow: 0 0 25px #32dfff;
+  animation: antennaPulse 2s infinite;
+}
+
+.ear {
+  position: absolute;
+  top: 38%;
+  width: 12%;
+  height: 23%;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #6689b3, #e5f5ff, #789cc5);
+  box-shadow: 0 5px 20px #0008;
+}
+
+.ear-left {
+  left: -2%;
+}
+
+.ear-right {
+  right: -2%;
+}
+
+.eyes {
+  position: absolute;
+  top: 31%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 11%;
+}
+
+.eye {
+  width: 29%;
+  height: 75px;
+  max-height: 16vw;
+  border-radius: 50%;
+  background: #071326;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 5px 12px #000,
+    0 0 15px rgba(17, 125, 255, 0.4);
+  overflow: hidden;
+  animation: blink 5s infinite;
+}
+
+.eyeball {
+  width: 62%;
+  height: 75%;
+  background: radial-gradient(circle at 35% 25%, #a8ffff, #19bfff 45%, #0755ba 85%);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 20px #20caff;
+}
+
+.pupil {
+  position: absolute;
+  width: 42%;
+  height: 55%;
+  top: 25%;
+  left: 30%;
+  border-radius: 50%;
+  background: #06172c;
+}
+
+.eye-shine {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  top: 14%;
+  left: 18%;
+  background: white;
+  border-radius: 50%;
+}
+
+.cheeks {
+  position: absolute;
+  top: 55%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 9%;
+}
+
+.cheeks span {
+  width: 35px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ff86a6;
+  opacity: 0.45;
+  filter: blur(9px);
+}
+
+.mouth {
+  position: absolute;
+  left: 50%;
+  top: 68%;
+  transform: translateX(-50%);
+  width: 75px;
+  height: 23px;
+  border-bottom: 5px solid #355b81;
+  border-radius: 0 0 50% 50%;
+  transition: all 0.2s;
+}
+
+.mouth-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #a52f59;
+  opacity: 0;
+}
+
+.neck {
+  position: absolute;
+  width: 35%;
+  height: 12%;
+  bottom: -7%;
+  left: 32%;
+  z-index: -1;
+  border-radius: 0 0 25px 25px;
+  background: linear-gradient(90deg, #496d99, #d5eaff, #5276a2);
+}
+
+.robot-shadow {
+  position: absolute;
+  bottom: 5%;
+  width: 50%;
+  height: 25px;
+  border-radius: 50%;
+  background: #000;
+  filter: blur(18px);
+  opacity: 0.5;
+}
+
+.voice-area {
+  width: 100%;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  padding-bottom: 10px;
+}
+
+.status {
+  font-size: 17px;
+  font-weight: bold;
+  margin-bottom: 7px;
+  text-align: center;
+}
+
+.hint {
+  font-size: 12px;
+  color: #91aac9;
+  margin-bottom: 15px;
+}
+
+.mic-button {
+  width: 70px;
+  height: 70px;
+  border: 1px solid #66eaff;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(145deg, #1b9be7, #0754a9);
+  box-shadow: 0 0 30px #087fe9aa, inset 0 3px 10px #ffffff55;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.mic-button:active {
+  transform: scale(0.94);
+}
+
+.mic-ring {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid #40dfff66;
+  border-radius: 50%;
+}
+
+.voice-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 13px;
+  color: #8adfff;
+}
+
+footer {
+  padding: 12px;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #496889;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotateY(-3deg); }
+  50% { transform: translateY(-12px) rotateY(3deg); }
+}
+
+@keyframes blink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(0.08); }
+}
+
+@keyframes antennaPulse {
+  0%, 100% { box-shadow: 0 0 12px #32dfff; }
+  50% { box-shadow: 0 0 30px #32dfff; }
+}
+
+.robot-app.listening .mic-button {
+  animation: antennaPulse 1s infinite;
+}
+
+.robot-app.speaking .mouth {
+  height: 42px;
+  width: 65px;
+  border: 0;
+  background: #74314e;
+  border-radius: 50%;
+  animation: talk 0.22s infinite alternate;
+}
+
+.robot-app.speaking .mouth-inner {
+  opacity: 1;
+}
+
+.robot-app.listening .face {
+  box-shadow: 0 0 45px #26dfff99, inset -18px -20px 35px #123;
+}
+
+@keyframes talk {
+  from { transform: translateX(-50%) scaleY(0.45); }
+  to { transform: translateX(-50%) scaleY(1); }
+}
+
+@media (max-height: 650px) {
+  .robot-head {
+    max-height: 55vh;
+  }
+
+  .voice-area {
+    min-height: 120px;
+  }
+
+  .top-bar {
+    padding: 12px 20px;
+  }
+}

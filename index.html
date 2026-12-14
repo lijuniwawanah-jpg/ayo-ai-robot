@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b18">
+  <title>AYO AI Robot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="robot-app">
+
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        AYO
+      </div>
+      <div class="connection" id="connection">ONLINE</div>
+    </header>
+
+    <section class="robot-stage">
+      <div class="robot-glow"></div>
+
+      <div class="robot-head" id="robotHead">
+        <div class="antenna">
+          <span></span>
+        </div>
+
+        <div class="ear ear-left"></div>
+        <div class="ear ear-right"></div>
+
+        <div class="face">
+          <div class="forehead-light"></div>
+
+          <div class="eyes">
+            <div class="eye">
+              <div class="eyeball">
+                <div class="pupil"></div>
+                <div class="eye-shine"></div>
+              </div>
+            </div>
+
+            <div class="eye">
+              <div class="eyeball">
+                <div class="pupil"></div>
+                <div class="eye-shine"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cheeks">
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="mouth" id="mouth">
+            <div class="mouth-inner"></div>
+          </div>
+        </div>
+
+        <div class="neck"></div>
+      </div>
+
+      <div class="robot-shadow"></div>
+    </section>
+
+    <section class="voice-area">
+      <div class="status" id="status">Niko tayari kuzungumza nawe</div>
+      <div class="hint" id="hint">Gusa microphone kuanza kuzungumza</div>
+
+      <button id="micButton" class="mic-button" aria-label="Zungumza na AYO">
+        <span class="mic-icon">🎙</span>
+        <span class="mic-ring"></span>
+      </button>
+
+      <div class="voice-label" id="voiceLabel">GUSA KUZUNGUMZA</div>
+    </section>
+
+    <footer>
+      <span>YOUR PERSONAL AI COMPANION</span>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
