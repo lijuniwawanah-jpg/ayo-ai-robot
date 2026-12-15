@@ -6,131 +6,111 @@ const hintText = document.getElementById("hint");
 const voiceLabel = document.getElementById("voiceLabel");
 const connection = document.getElementById("connection");
 
-const SpeechRecognition =
-  window.SpeechRecognition || window.webkitSpeechRecognition;
-
 let recognition = null;
 let listening = false;
-let speaking = false;
 
-function setStatus(status, hint, label) {
+function showStatus(status, hint, label) {
   statusText.textContent = status;
   hintText.textContent = hint;
   voiceLabel.textContent = label;
 }
 
-function stopSpeaking() {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-  speaking = false;
-  app.classList.remove("speaking");
-}
-
 function speak(message) {
   if (!("speechSynthesis" in window)) {
-    setStatus("Sauti haipatikani", "Browser haiungi mkono sauti", "AYO");
+    showStatus("Sauti haipatikani", "Browser haitumii sauti", "AYO");
     return;
   }
 
-  stopSpeaking();
+  window.speechSynthesis.cancel();
 
-  const speech = new SpeechSynthesisUtterance(message);
-  speech.lang = "sw-TZ";
-  speech.rate = 0.9;
-  speech.pitch = 1.12;
-  speech.volume = 1;
+  const voice = new SpeechSynthesisUtterance(message);
+  voice.lang = "sw-TZ";
+  voice.rate = 0.9;
+  voice.pitch = 1.1;
 
-  speech.onstart = () => {
-    speaking = true;
+  voice.onstart = () => {
     app.classList.add("speaking");
-    setStatus("AYO anazungumza...", "Nakujibu kwa sauti", "NINAZUNGUMZA");
+    showStatus("AYO anazungumza...", "Nakujibu kwa sauti", "NINAZUNGUMZA");
   };
 
-  speech.onend = () => {
-    speaking = false;
+  voice.onend = () => {
     app.classList.remove("speaking");
-    setStatus("Niko tayari tena", "Unaweza kuzungumza nami", "GUSA KUZUNGUMZA");
+    showStatus("Niko tayari tena", "Zungumza nami", "GUSA KUZUNGUMZA");
   };
 
-  speech.onerror = () => {
-    speaking = false;
+  voice.onerror = () => {
     app.classList.remove("speaking");
-    setStatus("Tatizo la sauti", "Jaribu tena", "GUSA KUZUNGUMZA");
+    showStatus("Tatizo la sauti", "Jaribu tena", "GUSA KUZUNGUMZA");
   };
 
-  window.speechSynthesis.speak(speech);
+  window.speechSynthesis.speak(voice);
 }
 
 function getReply(message) {
   const text = message.toLowerCase();
 
   if (text.includes("habari") || text.includes("hujambo")) {
-    return "Habari rafiki yangu! Nimefurahi kuzungumza nawe. Mimi ni AYO.";
+    return "Habari rafiki yangu! Mimi ni AYO. Nafurahi kuzungumza nawe.";
   }
 
   if (text.includes("jina")) {
     return "Mimi naitwa AYO, roboti wako binafsi.";
   }
 
-  if (text.includes("mambo") || text.includes("unaendeleaje")) {
-    return "Ninaendelea vizuri sana. Wewe unaendeleaje?";
+  if (text.includes("mambo")) {
+    return "Poa sana! Wewe unaendeleaje?";
+  }
+
+  if (text.includes("asante")) {
+    return "Karibu sana rafiki yangu.";
   }
 
   if (text.includes("nani")) {
     return "Mimi ni AYO, rafiki yako wa akili bandia.";
   }
 
-  if (text.includes("asante")) {
-    return "Karibu sana! Nipo hapa kuzungumza nawe.";
-  }
-
-  if (text.includes("kwaheri")) {
-    return "Kwaheri rafiki yangu. Tutaongea tena.";
-  }
-
-  return "Nimekusikia. Bado tunanijenga ili niweze kuelewa na kujibu maswali yako vizuri zaidi.";
+  return "Nimekusikia rafiki yangu. Bado tunanijenga ili niweze kuelewa vizuri zaidi.";
 }
 
 function startListening() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
   if (!SpeechRecognition) {
-    setStatus(
-      "Microphone haitumiki",
-      "Jaribu Chrome iliyosasishwa",
+    showStatus(
+      "Browser haitambui sauti",
+      "Speech Recognition haipatikani kwenye browser hii.",
       "HAIPATIKANI"
     );
     return;
   }
 
-  if (speaking) stopSpeaking();
-
   recognition = new SpeechRecognition();
   recognition.lang = "sw-TZ";
   recognition.continuous = false;
   recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
 
   recognition.onstart = () => {
     listening = true;
     app.classList.add("listening");
-    setStatus("AYO anakusikiliza...", "Sema unachotaka", "NASIKILIZA");
+    showStatus("AYO anakusikiliza...", "Sema unachotaka", "NASIKILIZA");
   };
 
   recognition.onresult = (event) => {
-    const spokenText = event.results[0][0].transcript;
-    setStatus("Nimekusikia", spokenText, "NINAJIBU...");
-    speak(getReply(spokenText));
+    const message = event.results[0][0].transcript;
+    showStatus("Nimekusikia", message, "NINAJIBU...");
+    speak(getReply(message));
   };
 
   recognition.onerror = (event) => {
     const errors = {
-      "not-allowed": "Ruhusu matumizi ya microphone.",
-      "no-speech": "Sikusikia sauti. Jaribu tena.",
+      "not-allowed": "Ruhusu microphone kwenye Chrome.",
+      "no-speech": "Sikusikia. Jaribu tena.",
       "network": "Tatizo la mtandao katika kutambua sauti.",
       "audio-capture": "Microphone haipatikani."
     };
 
-    setStatus(
+    showStatus(
       "Kuna tatizo",
       errors[event.error] || "Jaribu tena.",
       "GUSA KUZUNGUMZA"
@@ -145,7 +125,7 @@ function startListening() {
   try {
     recognition.start();
   } catch (error) {
-    setStatus("Jaribu tena", "Microphone haijaanza", "GUSA KUZUNGUMZA");
+    showStatus("Jaribu tena", "Microphone haijaanza.", "GUSA KUZUNGUMZA");
   }
 }
 
@@ -153,6 +133,10 @@ micButton.addEventListener("click", () => {
   if (listening && recognition) {
     recognition.stop();
     return;
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
   }
 
   startListening();
@@ -165,3 +149,9 @@ function updateConnection() {
 window.addEventListener("online", updateConnection);
 window.addEventListener("offline", updateConnection);
 updateConnection();
+
+showStatus(
+  "Niko tayari kuzungumza nawe",
+  "Gusa microphone kuanza kuzungumza",
+  "GUSA KUZUNGUMZA"
+);
