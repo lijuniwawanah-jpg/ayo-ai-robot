@@ -186,69 +186,86 @@ window.AYOLanguage = "en";
         return false;
     }
 
-    async function getReply(message) {
-      // Personal Assistant
-if (
-    window.AYOAssistant &&
-    typeof window.AYOAssistant.respond === "function"
-) {
-    const assistantReply = window.AYOAssistant.respond(message);
-
-    if (assistantReply) return assistantReply;
-}
-              // Check the user's emotional state first.
-        if (
-            window.AYOPersonality &&
-            typeof window.AYOPersonality.respond === "function"
-        ) {
-            const emotionalResponse =
-                window.AYOPersonality.respond(message);
-
-            if (emotionalResponse) {
-                if (app) {
-                    app.dataset.mood = emotionalResponse.mood;
-                }
-
-                return emotionalResponse.reply;
+   
+async function getReply(message) {
+    // AYO AI - Main intelligence
+    try {
+        const response = await fetch(
+            "https://ayo-ai-robot-production-737e0329.up.railway.app/chat",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message })
             }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed");
         }
 
-        if (app) {
-            delete app.dataset.mood;
+        if (data.answer && data.answer.trim()) {
+            return data.answer;
         }
-        if (window.AYOBrain && typeof window.AYOBrain.think === "function") {
-            const answer = window.AYOBrain.think(message);
-            if (answer) return answer;
-        }
-
-        if (window.AYO && typeof window.AYO.saveConversation === "function") {
-            // The conversation is saved after a reply is found.
-        }
-
-        if (window.AYOOnline && typeof window.AYOOnline.search === "function") {
-            try {
-                const result = await window.AYOOnline.search(message);
-
-                if (typeof result === "string" && result.trim()) {
-                    return result;
-                }
-
-                if (result && typeof result === "object") {
-                    return result.answer ||
-                        result.summary ||
-                        result.extract ||
-                        null;
-                }
-            } catch (error) {
-                console.warn("Online search failed:", error);
-            }
-        }
-
-        return currentLanguage === "en"
-            ? "I do not know the answer to that yet. I can try to search for information when an internet connection is available."
-            : "Bado sijalifahamu jibu la swali hilo. Naweza kujaribu kutafuta taarifa mtandaoni ikiwa kuna intaneti.";
+    } catch (error) {
+        console.warn("AYO AI unavailable:", error);
     }
 
+    // Fallback: Personal Assistant
+    if (
+        window.AYOAssistant &&
+        typeof window.AYOAssistant.respond === "function"
+    ) {
+        const reply = window.AYOAssistant.respond(message);
+        if (reply) return reply;
+    }
+
+    // Fallback: Personality
+    if (
+        window.AYOPersonality &&
+        typeof window.AYOPersonality.respond === "function"
+    ) {
+        const result = window.AYOPersonality.respond(message);
+
+        if (result) {
+            if (app) app.dataset.mood = result.mood;
+            return result.reply;
+        }
+    }
+
+    if (app) delete app.dataset.mood;
+
+    // Fallback: Offline Brain
+    if (window.AYOBrain && typeof window.AYOBrain.think === "function") {
+        const answer = window.AYOBrain.think(message);
+        if (answer) return answer;
+    }
+
+    // Fallback: Online Search
+    if (window.AYOOnline && typeof window.AYOOnline.search === "function") {
+        try {
+            const result = await window.AYOOnline.search(message);
+
+            if (typeof result === "string" && result.trim()) {
+                return result;
+            }
+
+            if (result && typeof result === "object") {
+                return result.answer ||
+                    result.summary ||
+                    result.extract ||
+                    null;
+            }
+        } catch (error) {
+            console.warn("Online search failed:", error);
+        }
+    }
+
+    return "I'm having trouble connecting to my AI brain. Please try again.";
+}
     async function handleMessage(message) {
         if (!message || processing) return;
 
