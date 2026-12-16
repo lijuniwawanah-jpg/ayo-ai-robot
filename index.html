@@ -8,6 +8,9 @@
   <meta name="description" content="AYO personal robot assistant">
   <title>AYO AI Robot</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050b18">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
   <main class="robot-app">
@@ -84,5 +87,20 @@
 <script src="modules/offline-brain.js"></script>
 <script src="modules/personality.js"></script>
 <script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => {
+        console.log("AYO offline mode is ready!");
+      })
+      .catch((error) => {
+        console.error("Service Worker error:", error);
+      });
+  });
+}
+</script>
+
 </body>
 </html>

@@ -16,8 +16,8 @@
     const SpeechRecognition =
         window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    let currentLanguage = "sw";
-    window.AYOLanguage = currentLanguage;
+   let currentLanguage = "en";
+window.AYOLanguage = "en";
 
     let recognition = null;
     let recognitionActive = false;
@@ -255,10 +255,7 @@ if (
         processing = true;
         stopListening();
 
-        if (checkLanguageCommand(message)) {
-            processing = false;
-            return;
-        }
+      
 
         setRobotState("");
         setStatus(
