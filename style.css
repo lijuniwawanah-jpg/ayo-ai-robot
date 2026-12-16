@@ -6,59 +6,38 @@
 }
 
 body {
+  width: 100%;
+  height: 100%;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 50% 42%, #142c50 0%, #09152a 45%, #030813 100%);
-  color: white;
-  font-family: Arial, sans-serif;
+    radial-gradient(ellipse at 50% 42%, #142c50 0%, #09152a 48%, #030813 100%);
   overflow: hidden;
+  font-family: Arial, sans-serif;
 }
 
 .robot-app {
-  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
   height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   position: relative;
   overflow: hidden;
 }
 
-.top-bar {
-  width: 100%;
-  padding: 22px 25px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 5;
+/* FICHA MAANDISHI NA BUTTON */
+.top-bar,
+.voice-area,
+footer {
+  display: none !important;
 }
 
-.brand {
-  font-size: 23px;
-  font-weight: 900;
-  letter-spacing: 4px;
-}
-
-.brand-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  background: #32eaff;
-  border-radius: 50%;
-  box-shadow: 0 0 15px #32eaff;
-  margin-right: 7px;
-}
-
-.connection {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #56edcf;
-}
-
+/* BACKGROUND */
 .robot-stage {
-  flex: 1;
   width: 100%;
-  min-height: 0;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,37 +47,88 @@ body {
 
 .robot-glow {
   position: absolute;
-  width: min(90vw, 520px);
+  width: 75vw;
+  max-width: 550px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: #0879ff;
   filter: blur(100px);
-  opacity: 0.17;
+  opacity: 0.20;
 }
 
+/* MWILI MZIMA */
 .robot-head {
   position: relative;
-  width: min(82vw, 440px);
-  height: min(105vw, 510px);
-  max-height: 65vh;
+  width: min(82vw, 390px);
+  height: min(90vh, 690px);
   z-index: 2;
-  animation: float 4s ease-in-out infinite;
   transform-style: preserve-3d;
+  animation: float 4s ease-in-out infinite;
 }
 
+/* MIGUU */
+.robot-head::before {
+  content: "";
+  position: absolute;
+  top: 73%;
+  left: 34%;
+  width: 13%;
+  height: 22%;
+  border-radius: 25px 25px 18px 18px;
+  background: linear-gradient(
+    90deg,
+    #587da7,
+    #e5f5ff 45%,
+    #7199c5
+  );
+  box-shadow:
+    inset -7px 0 10px #234568,
+    75px 0 0 0 #9fc5e7,
+    75px 0 8px 0 #234568;
+  z-index: 0;
+}
+
+/* NYAYO */
+.robot-head::after {
+  content: "";
+  position: absolute;
+  top: 92%;
+  left: 27%;
+  width: 27%;
+  height: 7%;
+  border-radius: 50% 35% 30% 30%;
+  background: linear-gradient(180deg, #e5f5ff, #7197c1);
+  box-shadow:
+    0 5px 12px #0008,
+    110px 0 0 #9fc5e7;
+  z-index: 0;
+}
+
+/* KICHWA */
 .face {
   position: absolute;
-  inset: 9% 3% 4%;
+  top: 3%;
+  left: 16%;
+  width: 68%;
+  height: 34%;
   border-radius: 46% 46% 43% 43%;
   background:
-    linear-gradient(125deg, #ffffff 0%, #d9efff 17%, #8fb9dd 38%,
-    #e5f5ff 58%, #719ac5 82%, #d7ecff 100%);
+    linear-gradient(
+      125deg,
+      #ffffff 0%,
+      #d9efff 17%,
+      #8fb9dd 38%,
+      #e5f5ff 58%,
+      #719ac5 82%,
+      #d7ecff 100%
+    );
   box-shadow:
-    inset -18px -20px 35px rgba(14, 45, 83, 0.48),
-    inset 12px 12px 28px rgba(255,255,255,0.9),
-    0 25px 70px rgba(0,0,0,0.5),
-    0 0 40px rgba(38,190,255,0.3);
+    inset -18px -20px 35px rgba(14,45,83,.48),
+    inset 12px 12px 28px rgba(255,255,255,.9),
+    0 20px 50px #0008,
+    0 0 35px #26beff55;
   overflow: hidden;
+  z-index: 3;
 }
 
 .face::before {
@@ -106,7 +136,7 @@ body {
   position: absolute;
   inset: 5px;
   border-radius: inherit;
-  border: 2px solid rgba(255,255,255,0.65);
+  border: 2px solid #ffffff99;
 }
 
 .forehead-light {
@@ -116,26 +146,27 @@ body {
   left: 17%;
   top: 0;
   border-radius: 50%;
-  background: rgba(255,255,255,0.45);
+  background: #ffffff70;
   filter: blur(20px);
 }
 
+/* ANTENNA */
 .antenna {
   position: absolute;
-  top: -2%;
+  top: 0;
   left: 48%;
   width: 5%;
-  height: 13%;
+  height: 7%;
   background: linear-gradient(90deg, #7897bc, #eaf8ff, #6e8db5);
   border-radius: 20px;
-  z-index: -1;
+  z-index: 2;
 }
 
 .antenna span {
   position: absolute;
-  width: 27px;
-  height: 27px;
-  top: -16px;
+  width: 19px;
+  height: 19px;
+  top: -12px;
   left: 50%;
   transform: translateX(-50%);
   border-radius: 50%;
@@ -144,24 +175,22 @@ body {
   animation: antennaPulse 2s infinite;
 }
 
+/* MASIKIO */
 .ear {
   position: absolute;
-  top: 38%;
+  top: 15%;
   width: 12%;
-  height: 23%;
+  height: 15%;
   border-radius: 30px;
   background: linear-gradient(90deg, #6689b3, #e5f5ff, #789cc5);
   box-shadow: 0 5px 20px #0008;
+  z-index: 2;
 }
 
-.ear-left {
-  left: -2%;
-}
+.ear-left { left: 10%; }
+.ear-right { right: 10%; }
 
-.ear-right {
-  right: -2%;
-}
-
+/* MACHO */
 .eyes {
   position: absolute;
   top: 31%;
@@ -173,8 +202,7 @@ body {
 
 .eye {
   width: 29%;
-  height: 75px;
-  max-height: 16vw;
+  height: 55px;
   border-radius: 50%;
   background: #071326;
   display: flex;
@@ -182,7 +210,7 @@ body {
   justify-content: center;
   box-shadow:
     inset 0 5px 12px #000,
-    0 0 15px rgba(17, 125, 255, 0.4);
+    0 0 15px #117dff66;
   overflow: hidden;
   animation: blink 5s infinite;
 }
@@ -226,24 +254,24 @@ body {
 }
 
 .cheeks span {
-  width: 35px;
-  height: 17px;
+  width: 25px;
+  height: 12px;
   border-radius: 50%;
   background: #ff86a6;
-  opacity: 0.45;
-  filter: blur(9px);
+  opacity: .45;
+  filter: blur(7px);
 }
 
+/* MDOMO */
 .mouth {
   position: absolute;
   left: 50%;
-  top: 68%;
+  top: 69%;
   transform: translateX(-50%);
-  width: 75px;
-  height: 23px;
-  border-bottom: 5px solid #355b81;
+  width: 45px;
+  height: 14px;
+  border-bottom: 4px solid #355b81;
   border-radius: 0 0 50% 50%;
-  transition: all 0.2s;
 }
 
 .mouth-inner {
@@ -254,101 +282,82 @@ body {
   opacity: 0;
 }
 
+/* KIFUA NA KIUNO */
 .neck {
   position: absolute;
-  width: 35%;
-  height: 12%;
-  bottom: -7%;
-  left: 32%;
-  z-index: -1;
-  border-radius: 0 0 25px 25px;
-  background: linear-gradient(90deg, #496d99, #d5eaff, #5276a2);
+  width: 38%;
+  height: 29%;
+  top: 39%;
+  left: 31%;
+  bottom: auto;
+  border-radius: 24% 24% 35% 35%;
+  background: linear-gradient(
+    90deg,
+    #496d99,
+    #d5eaff 45%,
+    #5276a2
+  );
+  box-shadow:
+    inset -12px -5px 20px #23456888,
+    inset 8px 5px 20px #ffffff88,
+    0 10px 25px #0008;
+  z-index: 1;
 }
 
+/* MIKONO */
+.neck::before,
+.neck::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  width: 35%;
+  height: 95%;
+  border-radius: 35px;
+  background: linear-gradient(
+    90deg,
+    #587da7,
+    #e5f5ff 45%,
+    #7199c5
+  );
+  box-shadow: inset -6px 0 10px #23456888;
+  transform-origin: top center;
+}
+
+.neck::before {
+  left: -42%;
+  transform: rotate(13deg);
+}
+
+.neck::after {
+  right: -42%;
+  transform: rotate(-13deg);
+}
+
+/* KIVULI CHA ROBOT */
 .robot-shadow {
   position: absolute;
-  bottom: 5%;
-  width: 50%;
-  height: 25px;
+  bottom: 1%;
+  width: 45%;
+  height: 20px;
   border-radius: 50%;
   background: #000;
   filter: blur(18px);
-  opacity: 0.5;
+  opacity: .5;
 }
 
-.voice-area {
-  width: 100%;
-  min-height: 145px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 4;
-  padding-bottom: 10px;
-}
-
-.status {
-  font-size: 17px;
-  font-weight: bold;
-  margin-bottom: 7px;
-  text-align: center;
-}
-
-.hint {
-  font-size: 12px;
-  color: #91aac9;
-  margin-bottom: 15px;
-}
-
-.mic-button {
-  width: 70px;
-  height: 70px;
-  border: 1px solid #66eaff;
-  border-radius: 50%;
-  color: white;
-  background: linear-gradient(145deg, #1b9be7, #0754a9);
-  box-shadow: 0 0 30px #087fe9aa, inset 0 3px 10px #ffffff55;
-  cursor: pointer;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-}
-
-.mic-button:active {
-  transform: scale(0.94);
-}
-
-.mic-ring {
-  position: absolute;
-  inset: -8px;
-  border: 1px solid #40dfff66;
-  border-radius: 50%;
-}
-
-.voice-label {
-  font-size: 9px;
-  letter-spacing: 3px;
-  margin-top: 13px;
-  color: #8adfff;
-}
-
-footer {
-  padding: 12px;
-  font-size: 8px;
-  letter-spacing: 3px;
-  color: #496889;
-}
-
+/* ANIMATION */
 @keyframes float {
-  0%, 100% { transform: translateY(0) rotateY(-3deg); }
-  50% { transform: translateY(-12px) rotateY(3deg); }
+  0%, 100% {
+    transform: translateY(0) rotateY(-3deg);
+  }
+  50% {
+    transform: translateY(-9px) rotateY(3deg);
+  }
 }
 
 @keyframes blink {
   0%, 44%, 48%, 100% { transform: scaleY(1); }
-  46% { transform: scaleY(0.08); }
+  46% { transform: scaleY(.08); }
 }
 
 @keyframes antennaPulse {
@@ -356,17 +365,13 @@ footer {
   50% { box-shadow: 0 0 30px #32dfff; }
 }
 
-.robot-app.listening .mic-button {
-  animation: antennaPulse 1s infinite;
-}
-
 .robot-app.speaking .mouth {
-  height: 42px;
-  width: 65px;
+  height: 25px;
+  width: 38px;
   border: 0;
   background: #74314e;
   border-radius: 50%;
-  animation: talk 0.22s infinite alternate;
+  animation: talk .22s infinite alternate;
 }
 
 .robot-app.speaking .mouth-inner {
@@ -374,71 +379,95 @@ footer {
 }
 
 .robot-app.listening .face {
-  box-shadow: 0 0 45px #26dfff99, inset -18px -20px 35px #123;
+  box-shadow:
+    0 0 35px #26dfff99,
+    inset -18px -20px 35px #123;
 }
 
 @keyframes talk {
-  from { transform: translateX(-50%) scaleY(0.45); }
+  from { transform: translateX(-50%) scaleY(.45); }
   to { transform: translateX(-50%) scaleY(1); }
 }
 
-@media (max-height: 650px) {
-  .robot-head {
-    max-height: 55vh;
-  }
-
-  .voice-area {
-    min-height: 120px;
-  }
-
-  .top-bar {
-    padding: 12px 20px;
-  }
+/* MUONEKANO WA KUCHEZA */
+.robot-app.dancing .robot-head {
+  animation: danceBody .45s infinite alternate ease-in-out;
 }
 
-/* AYO SEARCH RESULTS */
-.voice-area {
-  flex-shrink: 0;
+.robot-app.dancing .neck::before {
+  animation: danceLeft .35s infinite alternate ease-in-out;
 }
 
+.robot-app.dancing .neck::after {
+  animation: danceRight .35s infinite alternate ease-in-out;
+}
+
+@keyframes danceBody {
+  from { transform: rotate(-5deg) translateY(0); }
+  to { transform: rotate(5deg) translateY(-10px); }
+}
+
+@keyframes danceLeft {
+  from { transform: rotate(13deg); }
+  to { transform: rotate(65deg); }
+}
+
+@keyframes danceRight {
+  from { transform: rotate(-13deg); }
+  to { transform: rotate(-65deg); }
+}
+
+/* MATOKEO YA UTAFITI */
 .search-results {
-  width: min(92%, 500px);
-  max-height: 17vh;
+  position: absolute;
+  bottom: 10px;
+  left: 4%;
+  width: 92%;
+  max-height: 20vh;
   overflow-y: auto;
-  margin-top: 8px;
-  text-align: left;
+  z-index: 10;
+  color: white;
   font-size: 12px;
-  color: #eaf6ff;
 }
 
 .search-card {
-  background: rgba(7, 24, 48, 0.94);
-  border: 1px solid rgba(75, 210, 255, 0.35);
+  background: #071830ee;
+  border: 1px solid #4bd2ff55;
   border-radius: 12px;
   padding: 10px;
   margin-bottom: 8px;
 }
 
 .search-card strong {
-  display: block;
   color: #65e7ff;
-  margin-bottom: 5px;
 }
 
 .search-card p {
   line-height: 1.5;
-  margin-bottom: 7px;
+  margin: 5px 0;
 }
 
 .search-card a {
   color: #66eaff;
-  text-decoration: underline;
 }
 
-.search-results:empty {
-  display: none;
+/* SIMU NDOGO */
+@media (max-height: 650px) {
+  .robot-head {
+    height: 88vh;
+    width: min(75vw, 320px);
+  }
+
+  .eye {
+    height: 40px;
+  }
 }
 
-.robot-app.speaking .robot-head {
-  animation: float 1.5s ease-in-out infinite;
+/* PREFERENCES ZA MTUMIAJI */
+@media (prefers-reduced-motion: reduce) {
+  .robot-head,
+  .eye,
+  .antenna span {
+    animation-duration: 5s;
+  }
 }

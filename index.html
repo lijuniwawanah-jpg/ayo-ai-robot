@@ -11,28 +11,51 @@
 </head>
 <body>
   <main class="robot-app">
+
     <header class="top-bar">
-      <div class="brand"><span class="brand-dot"></span> AYO</div>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        AYO
+      </div>
       <div class="connection" id="connection">ONLINE</div>
     </header>
 
     <section class="robot-stage">
       <div class="robot-glow"></div>
+
       <div class="robot-head" id="robotHead">
         <div class="antenna"><span></span></div>
         <div class="ear ear-left"></div>
         <div class="ear ear-right"></div>
+
         <div class="face">
           <div class="forehead-light"></div>
           <div class="eyes">
-            <div class="eye"><div class="eyeball"><div class="pupil"></div><div class="eye-shine"></div></div></div>
-            <div class="eye"><div class="eyeball"><div class="pupil"></div><div class="eye-shine"></div></div></div>
+            <div class="eye">
+              <div class="eyeball">
+                <div class="pupil"></div>
+                <div class="eye-shine"></div>
+              </div>
+            </div>
+            <div class="eye">
+              <div class="eyeball">
+                <div class="pupil"></div>
+                <div class="eye-shine"></div>
+              </div>
+            </div>
           </div>
-          <div class="cheeks"><span></span><span></span></div>
-          <div class="mouth" id="mouth"><div class="mouth-inner"></div></div>
+          <div class="cheeks">
+            <span></span>
+            <span></span>
+          </div>
+          <div class="mouth" id="mouth">
+            <div class="mouth-inner"></div>
+          </div>
         </div>
+
         <div class="neck"></div>
       </div>
+
       <div class="robot-shadow"></div>
     </section>
 
@@ -46,16 +69,20 @@
       </button>
 
       <div class="voice-label" id="voiceLabel">GUSA KUZUNGUMZA</div>
-      <div id="searchResults" class="search-results" aria-live="polite"></div>
     </section>
 
-    <footer><span>YOUR PERSONAL ROBOT COMPANION</span></footer>
+    <footer>
+      <span>YOUR PERSONAL AI COMPANION</span>
+    </footer>
+
   </main>
 
- <script src="modules/core.js"></script>
-<script src="modules/online.js"></script>
-<script src="data/creator-profile.js"></script>
+  <!-- AYO SYSTEM MODULES -->
+  <script src="modules/core.js"></script>
+  <script src="modules/online.js"></script>
+  <script src="data/creator-profile.js"></script>
 <script src="modules/offline-brain.js"></script>
+<script src="modules/personality.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
